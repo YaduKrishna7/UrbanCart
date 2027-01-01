@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}My Profile | UrbanCart{% endblock %}
+{% block content %}
+<div class="container profile-section">
+
+    <div class="section-heading">
+        <div>
+            <h1>My Account</h1>
+            <p>Manage your personal information.</p>
+        </div>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <div class="avatar">
+                {{ customer.name|first|upper }}
+            </div>
+
+            <div>
+                <h2>{{ customer.name }}</h2>
+                <p>@{{ user.username }}</p>
+            </div>
+
+        </div>
+
+        <div class="profile-details">
+
+            <div class="detail-item">
+                <span>Full Name</span>
+                <strong>{{ customer.name }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Email Address</span>
+                <strong>{{ customer.email }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Phone Number</span>
+                <strong>
+                    {{ customer.phone_number|default:"Not provided" }}
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Address</span>
+                <strong>
+                    {{ customer.address|default:"Not provided" }}
+                </strong>
+            </div>
+
+        </div>
+
+        <a href="{% url 'profile_edit' %}"
+           class="btn btn-primary">
+            Edit Profile
+        </a>
+
+    </div>
+
+    <div class="danger-zone">
+
+        <h3>Delete Account</h3>
+
+        <p>
+            Permanently delete your account and personal
+            information. Accounts with order history
+            cannot be deleted.
+        </p>
+
+        <form method="POST"
+              action="{% url 'profile_delete' %}"
+              id="deleteAccountForm">
+
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                Delete My Account
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

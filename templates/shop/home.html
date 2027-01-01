@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}UrbanCart | Shop Your Everyday Essentials{% endblock %}
+
+{% block content %}
+
+<section class="container">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">THE EVERYDAY COLLECTION</span>
+
+            <h1>Upgrade your<br>everyday.</h1>
+
+            <p>
+                Discover useful products, thoughtful designs
+                and great value. Everything you need,
+                all in one place.
+            </p>
+
+            <a href="#products" class="btn btn-primary">
+                Explore Collection →
+            </a>
+
+        </div>
+
+        <div class="hero-art">
+            <div class="hero-circle"></div>
+            <div class="shopping-bag">
+                <span>urban<br>cart.</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="benefits">
+        <div>✦ Quality Products</div>
+        <div>✦ Easy Shopping</div>
+        <div>✦ Secure Accounts</div>
+        <div>✦ Simple Ordering</div>
+    </div>
+
+</section>
+
+<section class="container products-section" id="products">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">CURATED FOR YOU</span>
+            <h2>Explore our collection</h2>
+        </div>
+
+        <span>{{ products|length }} Products</span>
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <article class="product-card">
+
+            <a href="{% url 'product_detail' product.id %}"
+               class="product-placeholder">
+
+                {% if product.image %}
+
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.name }}"
+                         class="product-image">
+
+                {% else %}
+
+                    <span class="placeholder-icon">◇</span>
+
+                {% endif %}
+
+                {% if product.stock > 0 %}
+                    <span class="product-tag">Available</span>
+                {% else %}
+                    <span class="product-tag sold-out">Sold Out</span>
+                {% endif %}
+
+            </a>
+
+            <div class="product-info">
+
+                <h3>
+                    <a href="{% url 'product_detail' product.id %}">
+                        {{ product.name }}
+                    </a>
+                </h3>
+
+                <p>{{ product.description|truncatewords:12 }}</p>
+
+                <small>{{ product.stock }} units available</small>
+
+                <div class="product-bottom">
+
+                    <strong class="price">
+                        ₹{{ product.price|floatformat:2 }}
+                    </strong>
+
+                    <form method="POST"
+                          action="{% url 'add_to_cart' product.id %}">
+
+                        {% csrf_token %}
+
+                        <button class="add-button"
+                                aria-label="Add {{ product.name }} to cart"
+                                {% if product.stock <= 0 %}disabled{% endif %}>
+                            +
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h3>Our collection is coming soon.</h3>
+                <p>New products will appear here shortly.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

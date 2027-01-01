@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}UrbanCart | Everyday Essentials{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+
+<body>
+
+    <div class="announcement">
+        Discover quality products at everyday prices.
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="{% url 'home' %}" class="brand">
+                urban<span>cart.</span>
+            </a>
+
+            <button id="menuToggle" class="menu-toggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <nav id="navLinks" class="nav-links">
+
+                <a href="{% url 'home' %}">Explore</a>
+
+                <a href="{% url 'recently_viewed' %}">
+                    Recently Viewed
+                </a>
+
+                <a href="{% url 'cart' %}">Shopping Bag</a>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'my_orders' %}">Orders</a>
+
+                    <a href="{% url 'profile' %}">Account</a>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="nav-logout">Sign Out</button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">Sign In</a>
+
+                    <a href="{% url 'register' %}" class="nav-register">
+                        Join Us
+                    </a>
+
+                {% endif %}
+
+            </nav>
+        </div>
+    </header>
+
+    {% if messages %}
+        <div class="container message-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                    <button type="button" class="alert-close"
+                            aria-label="Dismiss notification">×</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+
+            <div>
+                <h2>urban<span>cart.</span></h2>
+                <p>Thoughtfully selected. Simply delivered.</p>
+            </div>
+
+            <div>
+                <h4>Discover</h4>
+                <a href="{% url 'home' %}">All Products</a>
+                <a href="{% url 'cart' %}">Shopping Bag</a>
+                <a href="{% url 'recently_viewed' %}">Recently Viewed</a>
+            </div>
+
+            <div>
+                <h4>Resources</h4>
+                <a href="/api/">REST API</a>
+                <a href="/admin/">Administration</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; {% now "Y" %} UrbanCart. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

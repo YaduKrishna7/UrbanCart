@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Create Account | UrbanCart{% endblock %}
+{% block content %}
+<section class="auth-section">
+
+    <div class="auth-card register-card">
+
+        <span class="eyebrow">JOIN SHOPSPHERE</span>
+
+        <h1>Create your account</h1>
+
+        <p class="subtitle">
+            Start your shopping journey with us.
+        </p>
+
+        <form method="POST" class="auth-form">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if field.field.required %}*{% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="help-text">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                    {{ field.errors }}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit"
+                    class="btn btn-primary btn-block">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-bottom">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign in</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

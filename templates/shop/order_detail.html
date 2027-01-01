@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Details | UrbanCart{% endblock %}
+
+{% block content %}
+
+<div class="container profile-section">
+
+    <div class="profile-card">
+
+        <h1>Order #{{ order.id }}</h1>
+
+        <p>Order Date: {{ order.order_date }}</p>
+
+        <p>Status: <strong>{{ order.status }}</strong></p>
+
+        <hr style="margin:20px 0;">
+
+        {% for item in items %}
+
+            <div style="padding:15px 0;border-bottom:1px solid #e2e8f0;">
+
+                <h3>{{ item.product.name }}</h3>
+
+                <p>Quantity: {{ item.quantity }}</p>
+
+                <p>Unit Price: ₹{{ item.price }}</p>
+
+            </div>
+
+        {% endfor %}
+
+        <h2 style="margin:20px 0;">
+            Total: ₹{{ total|floatformat:2 }}
+        </h2>
+
+        {% if order.status == 'Pending' %}
+
+            <form method="POST"
+                  action="{% url 'cancel_order' order.id %}"
+                  onsubmit="return confirm('Cancel this order?');">
+
+                {% csrf_token %}
+
+                <button class="btn btn-danger">
+                    Cancel Order
+                </button>
+
+            </form>
+
+        {% endif %}
+
+        <a href="{% url 'my_orders' %}"
+           class="btn btn-secondary"
+           style="margin-top:15px;">
+            Back to Orders
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

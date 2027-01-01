@@ -1,0 +1,98 @@
+[
+{
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+        "name": "Travel Backpack",
+        "description": "Lightweight travel backpack with spacious compartments and adjustable straps.",
+        "price": "1299.00",
+        "stock": 25,
+        "image": "products/Traval_Backpack.avif",
+        "is_active": true
+    }
+},
+{
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+        "name": "Insulated Water Bottle",
+        "description": "Reusable stainless steel bottle designed to maintain beverage temperature.",
+        "price": "699.00",
+        "stock": 40,
+        "image": "products/Insulated_Water_Bottle.webp",
+        "is_active": true
+    }
+},
+{
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+        "name": "Classic Sneakers",
+        "description": "Comfortable everyday sneakers with a lightweight sole and modern design.",
+        "price": "1899.00",
+        "stock": 30,
+        "image": "products/Classic_Sneakers.avif",
+        "is_active": true
+    }
+},
+{
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+        "name": "LED Desk Lamp",
+        "description": "Modern energy-efficient desk lamp suitable for study and workspaces.",
+        "price": "999.00",
+        "stock": 20,
+        "image": "products/LED_Desk_Lamp.webp",
+        "is_active": true
+    }
+},
+{
+    "model": "shop.product",
+    "pk": 5,
+    "fields": {
+        "name": "Premium Wallet",
+        "description": "Compact wallet with multiple card slots and a premium finish.",
+        "price": "599.00",
+        "stock": 35,
+        "image": "products/Premium_Wallet.avif",
+        "is_active": true
+    }
+},
+{
+    "model": "shop.product",
+    "pk": 6,
+    "fields": {
+        "name": "Ceramic Coffee Mug",
+        "description": "Elegant ceramic mug suitable for everyday hot beverages.",
+        "price": "349.00",
+        "stock": 50,
+        "image": "products/Ceramic_Coffee_Mug.jpg",
+        "is_active": true
+    }
+},
+{
+    "model": "shop.product",
+    "pk": 7,
+    "fields": {
+        "name": "Classic Wristwatch",
+        "description": "Minimal analog wristwatch with a comfortable strap.",
+        "price": "1499.00",
+        "stock": 15,
+        "image": "products/Classic_Wrist_Watch.jpg",
+        "is_active": true
+    }
+},
+{
+    "model": "shop.product",
+    "pk": 8,
+    "fields": {
+        "name": "Canvas Tote Bag",
+        "description": "Reusable canvas shopping bag with durable handles.",
+        "price": "449.00",
+        "stock": 44,
+        "image": "products/Canvas_Tote_Bag.jpg",
+        "is_active": true
+    }
+}
+]

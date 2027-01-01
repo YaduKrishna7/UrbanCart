@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart | UrbanCart{% endblock %}
+
+{% block content %}
+<div class="container profile-section">
+
+    <h1>Shopping Cart</h1>
+
+    {% for item in items %}
+    <div class="profile-card" style="margin: 15px 0;">
+
+        <h3>{{ item.product.name }}</h3>
+        <p>Price: ₹{{ item.product.price }}</p>
+        <p>Subtotal: ₹{{ item.subtotal }}</p>
+
+        <form method="POST"
+              action="{% url 'update_cart' item.product.id %}"
+              class="form-group">
+
+            {% csrf_token %}
+
+            <input type="number" name="quantity"
+                   value="{{ item.quantity }}"
+                   min="1" max="{{ item.product.stock }}"
+                   required>
+
+            <button class="btn btn-primary">
+                Update Quantity
+            </button>
+        </form>
+
+        <form method="POST"
+              action="{% url 'remove_from_cart' item.product.id %}">
+
+            {% csrf_token %}
+
+            <button class="btn btn-danger">
+                Remove
+            </button>
+
+        </form>
+    </div>
+
+    {% empty %}
+        <p>Your shopping cart is empty.</p>
+    {% endfor %}
+
+    <h2>Total: ₹{{ total|floatformat:2 }}</h2>
+
+    {% if items %}
+
+        {% if user.is_authenticated %}
+
+            <form method="POST"
+                action="{% url 'checkout' %}"
+                style="margin:15px 0;">
+
+                {% csrf_token %}
+
+                <button class="btn btn-primary btn-block">
+                    Place Order
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}"
+            class="btn btn-primary">
+                Login to Checkout
+            </a>
+
+        {% endif %}
+
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="btn btn-primary">
+        Continue Shopping
+    </a>
+
+</div>
+{% endblock %}
